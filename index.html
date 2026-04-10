@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Ginés Lisboa · Plano de Acção · Abril 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  :root {
+    --dark:  #141F18;
+    --green: #1E3D2B;
+    --green2: #284F3A;
+    --gold:  #C9A96E;
+    --cream: #F8F2E6;
+    --sage:  #5A7A61;
+    --white: #FDFAF4;
+  }
+
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { font-family: 'Cormorant Garamond', serif; background: var(--dark); }
+
+  #deck {
+    display: flex; width: 100%; height: 100vh;
+    overflow-x: scroll; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #deck::-webkit-scrollbar { display: none; }
+
+  .slide {
+    min-width: 100vw; min-height: 100vh;
+    scroll-snap-align: start; display: grid;
+    position: relative; overflow-y: auto; overflow-x: hidden; flex-shrink: 0;
+  }
+
+  .layout-split   { grid-template-columns: 42% 58%; }
+  .layout-full    { grid-template-columns: 1fr; }
+
+  .bg-dark  { background: var(--dark);  color: var(--cream); }
+  .bg-green { background: var(--green); color: var(--cream); }
+  .bg-cream { background: var(--cream); color: var(--dark);  }
+  .bg-dark2 { background: #111e16;      color: var(--cream); }
+
+  /* Warm vignette on dark slides */
+  .bg-dark, .bg-dark2 {
+    background-image: radial-gradient(ellipse at 70% 60%, rgba(180,120,40,0.07) 0%, transparent 65%),
+                      radial-gradient(ellipse at 20% 30%, rgba(29,59,40,0.4) 0%, transparent 60%);
+  }
+
+  /* Grain overlay */
+  .slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 200;
+    opacity: 1;
+    mix-blend-mode: overlay;
+  }
+  .bg-cream.slide::after { opacity: 0.025; }
+
+  .panel {
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 64px 72px; height: 100%;
+  }
+  .panel-right { background: rgba(0,0,0,0.15); }
+  .bg-cream .panel-right { background: rgba(39,77,55,0.05); }
+
+  .logo {
+    font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 300;
+    letter-spacing: 0.22em; text-transform: lowercase;
+    color: var(--cream); margin-bottom: 56px;
+  }
+  .logo b { color: var(--gold); font-weight: 600; }
+  .bg-cream .logo { color: var(--green); }
+
+  .label {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .label::before {
+    content:'';
+    width: 24px;
+    height: 1.5px;
+    background: var(--gold);
+    display: inline-block;
+    transition: width 0.4s ease;
+  }
+  .slide.in-view .label::before {
+    width: 36px;
+  }
+
+  h1 { font-family:'DM Serif Display',serif; font-size:clamp(52px,5.5vw,80px); line-height:1.05; font-weight:400; margin-bottom:24px; }
+  h2 { font-family:'DM Serif Display',serif; font-size:clamp(36px,3.8vw,56px); line-height:1.1; font-weight:400; margin-bottom:20px; }
+  h3 { font-family:'Outfit',sans-serif; font-size:17px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+  .bg-cream h3 { color:var(--green); }
+
+  p { font-family:'Cormorant Garamond',serif; font-size:clamp(17px,1.6vw,20px); line-height:1.7; color:rgba(248,242,230,0.65); max-width:500px; }
+  .bg-cream p { color:var(--sage); }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0 32px;
+  }
+
+  .blist { list-style:none; display:flex; flex-direction:column; gap:13px; }
+  .blist li { display:flex; gap:12px; font-size:clamp(14px,1.3vw,16px); color:rgba(248,242,230,0.75); line-height:1.55; align-items:flex-start; }
+  .blist li::before { content:'→'; color:var(--gold); font-weight:700; flex-shrink:0; margin-top:2px; }
+  .bg-cream .blist li { color:var(--green2); }
+  .bg-cream .blist li::before { color:var(--green); }
+
+  /* Deco orbs */
+  .deco {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--gold), transparent 70%);
+    opacity: 0.08;
+    animation: decoFloat 8s ease-in-out infinite;
+  }
+  @keyframes decoFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(12px, -18px) scale(1.04); }
+    66% { transform: translate(-8px, 10px) scale(0.97); }
+  }
+
+  /* ── PHASE CARDS ── */
+  .phase-cards { display:flex; flex-direction:column; gap:16px; }
+  .phase-card {
+    border-radius: 12px; padding: 22px 24px;
+    border: 1px solid rgba(248,242,230,0.08);
+    background: rgba(248,242,230,0.04);
+  }
+  .phase-card.active {
+    background: rgba(201,169,110,0.1);
+    border-color: rgba(201,169,110,0.3);
+  }
+  .phase-head { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .phase-pill {
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:700;
+    letter-spacing:0.14em; text-transform:uppercase;
+    padding:3px 10px; border-radius:100px;
+    background:rgba(201,169,110,0.15); color:var(--gold);
+  }
+  .phase-pill.now { background:rgba(201,169,110,0.25); }
+  .phase-title { font-size:15px; font-weight:700; color:var(--cream); }
+  .phase-desc { font-size:15px; color:rgba(248,242,230,0.45); line-height:1.5; }
+
+  /* ── TIMELINE ── */
+  .timeline { display:flex; flex-direction:column; gap:0; }
+  .tl-row {
+    display:flex; gap:20px; padding:14px 0;
+    border-bottom:1px solid rgba(248,242,230,0.07);
+    align-items:flex-start;
+  }
+  .tl-row:first-child { border-top:1px solid rgba(248,242,230,0.07); }
+  .tl-date {
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:700;
+    letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); width:80px; flex-shrink:0; margin-top:2px;
+  }
+  .tl-name { font-size:15px; font-weight:600; color:var(--cream); margin-bottom:2px; }
+  .tl-desc { font-size:14px; color:rgba(248,242,230,0.4); }
+
+  /* ── SVC ROWS ── */
+  .svc-list { display:flex; flex-direction:column; gap:0; }
+  .svc-row { display:flex; gap:18px; padding:14px 0; border-bottom:1px solid rgba(248,242,230,0.07); align-items:flex-start; }
+  .svc-row:first-child { border-top:1px solid rgba(248,242,230,0.07); }
+  .svc-num { font-family:'DM Serif Display',serif; font-size:24px; color:rgba(201,169,110,0.3); width:32px; flex-shrink:0; line-height:1.1; }
+  .svc-name { font-size:15px; font-weight:600; color:var(--cream); margin-bottom:2px; }
+  .svc-desc { font-size:14px; color:rgba(248,242,230,0.4); }
+  .bg-cream .svc-name { color:var(--dark); }
+  .bg-cream .svc-desc { color:var(--sage); }
+  .bg-cream .svc-num  { color:rgba(39,77,55,0.25); }
+
+  /* ── FLYING MENU ── */
+  .tapa-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tapa-card {
+    background:rgba(248,242,230,0.04); border:1px solid rgba(248,242,230,0.07);
+    border-radius:10px; padding:16px 18px;
+  }
+  .tapa-n { font-size:14px; font-weight:600; color:var(--cream); margin-bottom:3px; }
+  .tapa-d { font-size:13px; color:rgba(248,242,230,0.38); line-height:1.5; }
+
+  /* ── BIG STAT ── */
+  .stat-row { display:flex; gap:40px; margin-top:12px; }
+  .stat-item { }
+  .stat-n { font-family:'DM Serif Display',serif; font-size:clamp(44px,4.5vw,64px); color:var(--cream); line-height:1; }
+  .stat-u { font-family:'Inter',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-top:4px; }
+
+  /* ── BAR FILL ANIMATION ── */
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+    width: 0;
+  }
+  .slide.in-view .bar-fill {
+    width: var(--bar-w);
+  }
+
+  /* ── SLIDE ENTRANCE ANIMATIONS ── */
+  @keyframes slideEnterLeft {
+    from { opacity: 0; transform: translateX(-32px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideEnterRight {
+    from { opacity: 0; transform: translateX(32px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideEnterUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide .panel:first-child { animation: none; }
+  .slide .panel:last-child  { animation: none; }
+
+  .slide.in-view .panel:first-child {
+    animation: slideEnterLeft 0.55s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .slide.in-view .panel:last-child {
+    animation: slideEnterRight 0.55s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+  }
+  /* For full-width layout */
+  .slide.layout-full.in-view .panel {
+    animation: slideEnterUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* ── NAV ── */
+  #nav { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:100; }
+  .dot { width:6px; height:6px; border-radius:50%; background:rgba(248,242,230,0.25); cursor:pointer; transition:all 0.25s; }
+  .dot.active { background:var(--gold); width:18px; border-radius:3px; }
+
+  .arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: rgba(196,162,101,0.35);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    font-size: 22px;
+    font-family: 'DM Serif Display', serif;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .arrow:hover { color: rgba(196,162,101,0.8); }
+  #arr-left  { left: 20px; }
+  #arr-right { right: 20px; }
+
+  .slide-n {
+    position:absolute; top:28px; right:36px;
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:0.14em; color:rgba(248,242,230,0.2);
+    z-index: 201;
+  }
+  .bg-cream .slide-n { color:rgba(39,77,55,0.2); }
+
+  .tag {
+    display:inline-block; background:rgba(201,169,110,0.15); color:var(--gold);
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:700;
+    letter-spacing:0.14em; text-transform:uppercase;
+    padding:4px 10px; border-radius:100px; margin-bottom:20px;
+  }
+</style>
+</head>
+<body>
+
+<div id="deck">
+  <!-- ══ 01/13 · COVER ══ -->
+  <div class="slide layout-split bg-dark">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;z-index:0;">
+      <div style="font-family:'DM Serif Display',serif;font-size:clamp(80px,12vw,160px);font-weight:400;letter-spacing:-0.02em;color:rgba(201,169,110,0.055);white-space:nowrap;transform:rotate(-3deg);user-select:none;line-height:1;">SAN GINÉS</div>
+    </div>
+    <div class="deco" style="width:600px;height:600px;right:-120px;top:-120px;animation-delay:0s;"></div>
+    <div class="deco" style="width:300px;height:300px;left:-60px;bottom:-60px;opacity:0.05;animation-delay:3s;"></div>
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="logo">wide<b>clerk</b></div>
+      <div class="label">San Ginés Lisboa · Season 2026</div>
+      <h1>Plano<br>operacional.<br><em style="color:var(--gold);">Consolidar. Crescer.</em></h1>
+      <div class="divider"></div>
+      <p>Primeiro a operação. Depois o crescimento. Este documento apresenta o plano para a season 2026 — dados reais, estrutura de custos e cenários financeiros.</p>
+    </div>
+    <div class="panel panel-right" style="justify-content:flex-end;padding-bottom:80px;position:relative;z-index:1;">
+      <ul class="blist">
+        <li>Casa em ordem — compliance resolvida</li>
+        <li>Menu simplificado com base em dados reais</li>
+        <li>Estrutura de equipa e custos definida</li>
+        <li>Rooftop como oportunidade condicional</li>
+        <li>Reunião — 10 de Abril</li>
+      </ul>
+    </div>
+    <div class="slide-n">01 / 14</div>
+  </div>
+
+
+  <!-- ══ 02/13 · ONDE ESTAMOS + CASA EM ORDEM ══ -->
+  <div class="slide layout-split bg-green">
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Ponto de partida</div>
+      <h2>O que encontrámos.<br>O que já<br><em style="color:var(--gold);">resolvemos.</em></h2>
+      <div class="divider"></div>
+      <p>A equipa quer fazer bem. O espaço tem potencial real. O que faltava era estrutura — e já começámos a construir.</p>
+      <p style="font-size:15px;margin-top:16px;color:rgba(248,242,230,0.4);">Estas condições representavam risco de encerramento em caso de fiscalização. Foram resolvidas antes desta reunião.</p>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;">
+      <div class="svc-list">
+        <div class="svc-row">
+          <div class="svc-num" style="color:var(--sage);">✓</div>
+          <div><div class="svc-name">Cozinha reorganizada</div><div class="svc-desc">Armazenamento limpo, etiquetado e documentado. Vítor liderou.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num" style="color:var(--sage);">✓</div>
+          <div><div class="svc-name">Frigoríficos limpos e etiquetados</div><div class="svc-desc">Todas as zonas separadas, produtos fora de validade removidos.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num" style="color:var(--sage);">✓</div>
+          <div><div class="svc-name">Produtos de limpeza separados</div><div class="svc-desc">Armário dedicado, fora da zona alimentar.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num" style="color:var(--sage);">✓</div>
+          <div><div class="svc-name">Pasta HACCP criada</div><div class="svc-desc">Licenças, SPA, declarações, certificações — tudo organizado.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num" style="color:var(--sage);">✓</div>
+          <div><div class="svc-name">Recrutamento em curso</div><div class="svc-desc">Vários candidatos em teste. Estrutura de horários definida.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">02 / 14</div>
+  </div>
+
+
+  <!-- ══ 03/13 · DADOS REAIS + MENU ══ -->
+  <div class="slide layout-split bg-dark">
+    <div class="deco" style="width:420px;height:420px;right:-80px;top:-80px;"></div>
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Dados reais · €378.760 facturados · Ago 2024 – Mar 2026</div>
+      <h2>O dinheiro<br>está no<br><em style="color:var(--gold);">chocolate.</em></h2>
+      <div class="divider"></div>
+      <p>40% da receita vem de churros e chocolate. Brunch é 14% — e o que mais complica a cozinha.</p>
+      <div style="margin-top:24px;display:flex;gap:32px;">
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:38px;color:var(--gold);line-height:1;">40%</div>
+          <div style="font-size:12px;color:rgba(248,242,230,0.35);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Churros + Choc</div>
+        </div>
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:38px;color:rgba(248,242,230,0.4);line-height:1;">14%</div>
+          <div style="font-size:12px;color:rgba(248,242,230,0.25);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Brunch</div>
+        </div>
+      </div>
+      <!-- CHEF ANALYSIS -->
+      <div style="margin-top:24px;background:rgba(248,242,230,0.04);border:1px solid rgba(248,242,230,0.08);border-radius:10px;padding:16px 18px;">
+        <div style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">ANÁLISE DO CHEF — CONCLUÍDA</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <div style="font-family:'DM Serif Display',serif;font-size:28px;color:rgba(248,242,230,0.3);">19</div>
+          <div style="font-size:18px;color:rgba(248,242,230,0.2);">→</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold);">16</div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.4);">itens</div>
+        </div>
+        <div style="font-size:13px;color:rgba(220,53,69,0.6);line-height:1.6;margin-bottom:4px;">✗ Retirados: Chocotosta · Dupla Crepes · SG Especial</div>
+        <div style="font-size:13px;color:rgba(201,169,110,0.6);line-height:1.6;margin-bottom:4px;">↻ Ajustar: Sobrasada · Benedict · Brunch SG</div>
+        <div style="font-size:13px;color:rgba(92,184,92,0.6);line-height:1.6;">✓ 13 confirmados — executáveis com consistência</div>
+      </div>
+      <div style="margin-top:12px;background:rgba(92,184,92,0.08);border:1px solid rgba(92,184,92,0.2);border-radius:10px;padding:14px 18px;">
+        <div style="font-size:14px;color:rgba(92,184,92,0.85);line-height:1.5;">Proposta do chef: Brunch até 16h — só churros depois. Cozinha com 1 pessoa a partir das 16h.</div>
+      </div>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;">
+      <div class="label" style="margin-bottom:20px;">Top 5 produtos — receita total</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:14px;color:rgba(248,242,230,0.7);">Chocolate Quente + 6 Churros</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--gold);">€33.290</span>
+          </div>
+          <div style="height:5px;background:rgba(248,242,230,0.07);border-radius:2px;"><div class="bar-fill" style="--bar-w:88%;background:var(--gold);"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:14px;color:rgba(248,242,230,0.7);">Chocolate Quente</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--gold);">€30.400</span>
+          </div>
+          <div style="height:5px;background:rgba(248,242,230,0.07);border-radius:2px;"><div class="bar-fill" style="--bar-w:80%;background:var(--gold);"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:14px;color:rgba(248,242,230,0.7);">6 Churros</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--gold);">€28.600</span>
+          </div>
+          <div style="height:5px;background:rgba(248,242,230,0.07);border-radius:2px;"><div class="bar-fill" style="--bar-w:75%;background:var(--gold);"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:14px;color:rgba(248,242,230,0.7);">Cappuccino / Latte</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:rgba(248,242,230,0.45);">€16.900</span>
+          </div>
+          <div style="height:5px;background:rgba(248,242,230,0.07);border-radius:2px;"><div class="bar-fill" style="--bar-w:45%;background:rgba(248,242,230,0.2);"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:14px;color:rgba(248,242,230,0.45);">Menu Brunch</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:rgba(248,242,230,0.3);">€10.500</span>
+          </div>
+          <div style="height:5px;background:rgba(248,242,230,0.07);border-radius:2px;"><div class="bar-fill" style="--bar-w:28%;background:rgba(248,242,230,0.15);"></div></div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(248,242,230,0.07);padding-top:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div style="font-size:14px;color:var(--gold);">Churros <strong>27%</strong></div>
+          <div style="font-size:14px;color:rgba(248,242,230,0.6);">Choc Quente <strong>13%</strong></div>
+          <div style="font-size:14px;color:rgba(248,242,230,0.5);">Café <strong>10%</strong></div>
+          <div style="font-size:14px;color:rgba(248,242,230,0.4);">Brunch <strong>14%</strong></div>
+          <div style="font-size:14px;color:rgba(248,242,230,0.35);">Álcool <strong>9%</strong></div>
+          <div style="font-size:14px;color:rgba(248,242,230,0.3);">Bebidas <strong>8%</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">03 / 14</div>
+  </div>
+
+
+  <!-- ══ 04/13 · PLANO OPERACIONAL LOJA ══ -->
+  <div class="slide layout-split bg-cream">
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Operação · Loja Principal</div>
+      <h2>A base tem<br>de funcionar<br><em style="font-style:italic;color:var(--green);">primeiro.</em></h2>
+      <div class="divider"></div>
+      <p>Antes de abrir novas frentes, a loja principal precisa de operar com consistência. Estas são as mudanças operacionais para a season.</p>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;">
+      <div class="svc-list">
+        <div class="svc-row">
+          <div class="svc-num">01</div>
+          <div><div class="svc-name">Brunch até 16h — churros depois</div><div class="svc-desc">Cozinha reduz para 1 pessoa a partir das 16h. Produto core disponível o dia todo. Menos complexidade, menos desperdício.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">02</div>
+          <div><div class="svc-name">Chef fora da produção</div><div class="svc-desc">Vítor passa a gerir: controlo de qualidade, formação, fichas técnicas, fornecedores. Cook extra cobre a linha. Custo: +€1.100/mês. Retorno: +€11.857 se food cost baixar de 28% para 25%.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">03</div>
+          <div><div class="svc-name">Pedido e pagamento por QR code</div><div class="svc-desc">Cliente faz scan e paga na mesa. Elimina extras de sala fora do pico. Poupança: €1.299/mês (já reflectido nos custos).</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">04</div>
+          <div><div class="svc-name">POS reestruturado para upsell</div><div class="svc-desc">Sugestões automáticas de alta margem em cada pedido. Já construído e testado.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">05</div>
+          <div><div class="svc-name">Wideclerk APP</div><div class="svc-desc">Compras, vendas, food cost, custos operacionais — controlo financeiro total em tempo real.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">04 / 14</div>
+  </div>
+
+
+  <!-- ══ 05/13 · FICHAS TÉCNICAS ══ -->
+  <div class="slide bg-dark2" style="display:grid;grid-template-rows:auto 1fr;">
+    <div style="padding:36px 72px 18px;border-bottom:1px solid rgba(248,242,230,0.06);position:relative;z-index:1;">
+      <div class="label" style="margin-bottom:4px;">Documentação · Fichas Técnicas</div>
+      <h2 style="margin-bottom:0;font-size:clamp(24px,2.6vw,36px);">Onde estamos —<br><em style="color:var(--gold);">o que falta.</em></h2>
+    </div>
+    <div style="padding:16px 72px 20px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;position:relative;z-index:1;">
+      <!-- Left: Progress bars -->
+      <div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--cream);">Itens com ficha</span>
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--gold);">18/26 (69%)</span>
+          </div>
+          <div style="height:6px;background:rgba(248,242,230,0.07);border-radius:4px;overflow:hidden;"><div class="bar-fill" style="--bar-w:69%;background:var(--gold);border-radius:4px;"></div></div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:2px;">Todos os itens core documentados. Faltam 8 complementares.</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--cream);">Sub-preparações</span>
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:rgba(201,169,110,0.6);">12/35 (34%)</span>
+          </div>
+          <div style="height:6px;background:rgba(248,242,230,0.07);border-radius:4px;overflow:hidden;"><div class="bar-fill" style="--bar-w:34%;background:rgba(201,169,110,0.5);border-radius:4px;"></div></div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:2px;">Molhos, massas, bases — a maioria por documentar.</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--cream);">Custos calculados</span>
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:#5cb85c;">18/18 (100%)</span>
+          </div>
+          <div style="height:6px;background:rgba(248,242,230,0.07);border-radius:4px;overflow:hidden;"><div class="bar-fill" style="--bar-w:100%;background:#5cb85c;border-radius:4px;"></div></div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:2px;">Todas as fichas existentes com custo unitário calculado.</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--cream);">Instruções de preparo</span>
+            <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:rgba(220,53,69,0.7);">0/30 (0%)</span>
+          </div>
+          <div style="height:6px;background:rgba(248,242,230,0.07);border-radius:4px;overflow:hidden;"><div class="bar-fill" style="--bar-w:0%;background:rgba(220,53,69,0.5);border-radius:4px;"></div></div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:2px;">Nenhuma instrução escrita. Sem elas, formação é improviso.</div>
+        </div>
+      </div>
+      <!-- Right: Food cost ranking -->
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);opacity:0.7;margin-bottom:12px;">Food Cost por Item</div>
+        <table style="width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:13px;">
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:var(--cream);">Croissant Misto</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:#5cb85c;background:rgba(92,184,92,0.08);border-radius:0 4px 4px 0;">9.5%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:var(--cream);">Croissant Jamon</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:#5cb85c;background:rgba(92,184,92,0.08);border-radius:0 4px 4px 0;">14.0%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:rgba(248,242,230,0.7);">Tosta Vegana</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(248,242,230,0.5);">14.2%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:rgba(248,242,230,0.7);">Pisto Manchego</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(248,242,230,0.5);">15.0%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:rgba(248,242,230,0.7);">Tosta Bacon</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(248,242,230,0.5);">15.2%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:rgba(248,242,230,0.7);">Ovos Mexidos</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(248,242,230,0.5);">16.4%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:rgba(248,242,230,0.7);">Ovos Benedict</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(248,242,230,0.5);">18.6%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:var(--cream);">Salmão Abacate</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(220,53,69,0.8);background:rgba(220,53,69,0.08);border-radius:0 4px 4px 0;">21.8%</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.06);"><td style="padding:5px 8px;color:var(--cream);">Sobrasada</td><td style="text-align:right;padding:5px 8px;font-weight:600;color:rgba(220,53,69,0.8);background:rgba(220,53,69,0.08);border-radius:0 4px 4px 0;">23.2%</td></tr>
+        </table>
+        <div style="margin-top:10px;background:rgba(220,53,69,0.06);border:1px solid rgba(220,53,69,0.15);border-radius:10px;padding:10px 14px;">
+          <div style="font-size:13px;color:rgba(220,53,69,0.75);line-height:1.5;">Prioridade: completar fichas em falta. Adicionar instruções — sem elas, formação é improviso. Sobrasada e Salmão precisam de revisão de PVP.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">05 / 14</div>
+  </div>
+
+
+  <!-- ══ 06/13 · OPORTUNIDADE ROOFTOP ══ -->
+  <div class="slide layout-split bg-dark">
+    <div class="deco" style="width:500px;height:500px;right:-100px;bottom:-100px;"></div>
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Oportunidade · Rooftop</div>
+      <h2>50 lugares.<br>Quando a base<br><em style="color:var(--gold);">estiver pronta.</em></h2>
+      <div class="divider"></div>
+      <p>O rooftop não é um projecto paralelo — é a fase seguinte. A sua viabilidade depende da estabilidade operacional da loja principal.</p>
+      <div class="phase-cards" style="margin-top:24px;">
+        <div class="phase-card active">
+          <div class="phase-head"><div class="phase-pill now">Abril</div></div>
+          <div class="phase-title" style="padding:14px 16px 0 0;">Organizar a casa</div>
+          <div class="phase-desc" style="margin-top:4px;font-size:13px;padding:0 16px 14px 0;">Equipamento, equipa, menu, processos.</div>
+        </div>
+        <div class="phase-card active">
+          <div class="phase-head"><div class="phase-pill now">Maio</div></div>
+          <div class="phase-title" style="padding:14px 16px 0 0;">Abertura · Qua → Dom</div>
+          <div class="phase-desc" style="margin-top:4px;font-size:13px;padding:0 16px 14px 0;">5 dias/semana. Testar operação.</div>
+        </div>
+        <div class="phase-card active">
+          <div class="phase-head"><div class="phase-pill">Jun–Set</div></div>
+          <div class="phase-title" style="padding:14px 16px 0 0;">Season completa · 16h–00h</div>
+          <div class="phase-desc" style="margin-top:4px;font-size:13px;padding:0 16px 14px 0;">7 dias. Capacidade total.</div>
+        </div>
+        <div class="phase-card" style="opacity:0.55;">
+          <div class="phase-head"><div class="phase-pill">Out–Dez</div></div>
+          <div class="phase-title" style="padding:14px 16px 0 0;">Modo inverno · eventos privados</div>
+          <div class="phase-desc" style="margin-top:4px;font-size:13px;padding:0 16px 14px 0;">Rooftop fecha ao público. Equipa reduzida.</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;padding-top:48px;padding-bottom:48px;">
+      <div style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Programação semanal · Season</div>
+      <table style="width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:14px;margin-bottom:20px;">
+        <tr style="border-bottom:1px solid rgba(248,242,230,0.07);">
+          <td style="padding:10px 8px;color:var(--gold);font-weight:600;width:80px;">Terça</td>
+          <td style="padding:10px 8px;color:var(--cream);font-weight:600;">Martes de Tapas</td>
+          <td style="padding:10px 8px;color:rgba(248,242,230,0.4);text-align:right;">17h–22h</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(248,242,230,0.07);">
+          <td style="padding:10px 8px;color:var(--gold);font-weight:600;">Quarta</td>
+          <td style="padding:10px 8px;color:var(--cream);font-weight:600;">After-work · cocktails</td>
+          <td style="padding:10px 8px;color:rgba(248,242,230,0.4);text-align:right;">16h–22h</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(248,242,230,0.07);">
+          <td style="padding:10px 8px;color:var(--gold);font-weight:600;">Quinta</td>
+          <td style="padding:10px 8px;color:var(--cream);font-weight:600;">DJ 18h–23h · sunset</td>
+          <td style="padding:10px 8px;color:rgba(248,242,230,0.4);text-align:right;">16h–00h</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(248,242,230,0.07);">
+          <td style="padding:10px 8px;color:var(--gold);font-weight:600;">Sexta</td>
+          <td style="padding:10px 8px;color:var(--cream);font-weight:600;">DJ 18h–23h · full</td>
+          <td style="padding:10px 8px;color:rgba(248,242,230,0.4);text-align:right;">16h–00h</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(248,242,230,0.07);">
+          <td style="padding:10px 8px;color:var(--gold);font-weight:600;">Sábado</td>
+          <td style="padding:10px 8px;color:var(--cream);font-weight:600;">DJ 18h–23h · pico</td>
+          <td style="padding:10px 8px;color:rgba(248,242,230,0.4);text-align:right;">16h–00h</td>
+        </tr>
+      </table>
+      <div style="background:rgba(248,242,230,0.04);border:1px solid rgba(248,242,230,0.08);border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <div style="font-size:14px;color:rgba(248,242,230,0.55);line-height:1.5;">Operação independente · Lead entra 15h · Tapas 100% frias · Bar: assinaturas + clássicos + sangria a copo</div>
+      </div>
+      <div style="background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.15);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:14px;color:var(--gold);font-weight:600;margin-bottom:4px;">3 DJs residentes · €75/noite · opcional · €975/mês</div>
+        <div style="font-size:13px;color:rgba(248,242,230,0.4);">Som próprio (€3.5–4.4k) mais rentável que aluguer</div>
+      </div>
+    </div>
+    <div class="slide-n">06 / 14</div>
+  </div>
+
+
+  <!-- ══ 07/13 · MENU + BAR ROOFTOP ══ -->
+  <div class="slide layout-split bg-dark">
+    <div class="deco" style="width:420px;height:420px;left:-80px;top:-80px;"></div>
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Rooftop · Menu</div>
+      <h2>Simples.<br>Prep. fria.<br><em style="color:var(--gold);">Sem cozinha.</em></h2>
+      <div class="divider"></div>
+      <p>Tudo é montagem ou pré-batched. Sem fritadeira, sem fogão. Proposta do chef — aberta a contributos.</p>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;padding-top:32px;padding-bottom:28px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <!-- TÁBUAS column -->
+        <div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">TÁBUAS · PARA PARTILHAR</div>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:12px;">
+            <div style="font-size:13px;color:var(--cream);line-height:1.4;"><strong>Pequena</strong> <span style="color:rgba(248,242,230,0.45);">— 2 queijos, 1 enchido, azeitonas, frutos secos</span></div>
+            <div style="font-size:13px;color:var(--cream);line-height:1.4;"><strong>Média</strong> <span style="color:rgba(248,242,230,0.45);">— 3 queijos, 2 enchidos + acompanhamentos</span></div>
+            <div style="font-size:13px;color:var(--cream);line-height:1.4;"><strong>Grande</strong> <span style="color:rgba(248,242,230,0.45);">— 4 queijos, 3 enchidos c/ jamón, mel</span></div>
+          </div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">TAPAS</div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Creme Queijo &amp; Jamón</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Pan con Tomate &amp; Jamón</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Queijo Cabra Mel &amp; Nozes</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Bruschetta Burrata</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Atum Temperado</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Boquerones</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Burrata Morango</div>
+          </div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.3);font-style:italic;margin-top:4px;">+ Azeitonas temperadas para picar</div>
+        </div>
+        <!-- BAR column -->
+        <div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">BAR</div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <div style="font-size:13px;color:var(--gold);font-weight:600;">Canela Fizz <span style="font-size:12px;font-weight:400;color:rgba(201,169,110,0.5);font-style:italic;">signature</span></div>
+            <div style="font-size:13px;color:var(--gold);font-weight:600;">Chocolada <span style="font-size:12px;font-weight:400;color:rgba(201,169,110,0.5);font-style:italic;">signature</span></div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);margin-top:6px;">G&amp;T · Spritz · Mojito</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Margarita · Negroni</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.7);">Sangria a copo</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.55);margin-top:6px;">Cerveja · Vinho a copo</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.45);">Águas · Sumos · Refrigerantes</div>
+          </div>
+          <div style="margin-top:12px;background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);border-radius:10px;padding:10px 12px;">
+            <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">Martes de Tapas</div>
+            <div style="font-size:13px;color:rgba(248,242,230,0.6);">Combo: 5 tapas + bebida = €19</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">07 / 14</div>
+  </div>
+
+
+  <!-- ══ 08/13 · MUNDIAL 2026 ══ -->
+  <div class="slide layout-split bg-green">
+    <div class="deco" style="width:400px;height:400px;right:-80px;top:-80px;"></div>
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Rooftop · Oportunidade</div>
+      <h2>2026.<br>O ano do<br><em style="color:var(--gold);">Mundial.</em></h2>
+      <div class="divider"></div>
+      <p>32 jogos encaixam no horário do rooftop (17h–01h Lisboa). Slot de pico: 20h — 12 jogos a terminar até às 22h. Torneio 11 Jun – 19 Jul.</p>
+      <p style="font-size:15px;margin-top:16px;color:rgba(248,242,230,0.4);">Interior sem TV — diferenciação. Rooftop: jogo, cocktails, energia.</p>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;">
+      <ul class="blist" style="gap:18px;">
+        <li>TV exterior no rooftop — ecrã grande para o jogo</li>
+        <li>Sport TV — apenas Jun–Jul (~€150/mês × 2)</li>
+        <li>Interior sem futebol — dois ambientes distintos</li>
+        <li>Reservas de grupo para jogos no rooftop</li>
+        <li>32 jogos em 39 dias — quase um por noite</li>
+      </ul>
+      <div style="margin-top:24px;background:rgba(248,242,230,0.05);border:1px solid rgba(248,242,230,0.08);border-radius:10px;padding:16px 18px;">
+        <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Two environments</div>
+        <div style="font-size:15px;color:rgba(248,242,230,0.6);line-height:1.5;">Interior: churros, chocolate, tranquilidade. Rooftop: jogo, cocktails, energia.</div>
+      </div>
+    </div>
+    <div class="slide-n">08 / 14</div>
+  </div>
+
+
+  <!-- ══ 09 · EQUIPA + HORÁRIO ══ -->
+  <div class="slide bg-dark2" style="display:grid;grid-template-rows:auto 1fr;">
+    <div style="padding:28px 72px 10px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid rgba(248,242,230,0.06);position:relative;z-index:1;">
+      <div>
+        <div class="label" style="margin-bottom:4px;">Equipa · Horário Semanal</div>
+        <h2 style="margin-bottom:0;font-size:clamp(22px,2.4vw,32px);">10 contratos · custos variáveis ·<br><em style="color:var(--gold);">2 folgas por semana.</em></h2>
+      </div>
+      <div style="text-align:right;padding-bottom:4px;font-family:'Inter',sans-serif;font-size:13px;line-height:1.8;">
+        <div style="color:var(--gold);font-weight:700;">Staff: €17.888/mês · Fixo season: €28k–32k · Fixo inverno: €24k</div>
+        <div style="color:rgba(248,242,230,0.4);">Contratos: €13.700 · Freelance: €4.743</div>
+      </div>
+    </div>
+    <div style="padding:10px 72px 14px;position:relative;z-index:1;">
+      <table style="width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:13px;">
+        <thead>
+          <tr style="border-bottom:2px solid rgba(248,242,230,0.1);">
+            <th style="text-align:left;padding:6px 6px;color:rgba(248,242,230,0.35);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;font-size:12px;width:120px;">Função</th>
+            <th style="text-align:center;padding:6px 3px;color:rgba(248,242,230,0.6);font-weight:700;font-size:13px;">Dom</th>
+            <th style="text-align:center;padding:6px 3px;color:rgba(248,242,230,0.4);font-weight:700;font-size:13px;">Seg</th>
+            <th style="text-align:center;padding:6px 3px;color:rgba(248,242,230,0.6);font-weight:700;font-size:13px;">Ter</th>
+            <th style="text-align:center;padding:6px 3px;color:rgba(248,242,230,0.6);font-weight:700;font-size:13px;">Qua</th>
+            <th style="text-align:center;padding:6px 3px;color:rgba(248,242,230,0.6);font-weight:700;font-size:13px;">Qui</th>
+            <th style="text-align:center;padding:6px 3px;color:var(--gold);font-weight:700;font-size:13px;">Sex</th>
+            <th style="text-align:center;padding:6px 3px;color:var(--gold);font-weight:700;font-size:13px;">Sáb</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Manager</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Chef gestão</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">Flex.</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Coz. AM</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">07:30</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Coz. PM</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">K. Support</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">07:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">07:30</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Sala A</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">08:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">08:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">08:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">08:30</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">08:30</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Sala B</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Sala C</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">14:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Rooftop</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">15:00</td></tr>
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:var(--cream);font-weight:600;font-size:13px;">Copa</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">10:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">10:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.12);color:var(--cream);font-size:13px;font-weight:600;border-radius:3px;">10:30</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.2);font-size:13px;">off</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">10:30</td><td style="text-align:center;padding:5px 3px;background:rgba(201,169,110,0.18);color:var(--gold);font-size:13px;font-weight:600;border-radius:3px;">10:30</td></tr>
+          <tr><td colspan="8" style="padding:8px 6px 4px;color:rgba(201,169,110,0.5);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">Freelance · cobertura de gaps</td></tr><tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:rgba(248,242,230,0.5);font-size:12px;font-style:italic;">Sala extra</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">9h</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.08);color:rgba(248,242,230,0.7);font-size:12px;border-radius:3px;">+1 noite</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.08);color:rgba(248,242,230,0.7);font-size:12px;border-radius:3px;">+1 noite</td></tr><tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:rgba(248,242,230,0.5);font-size:12px;font-style:italic;">Copa extra</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">10:30</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">10:30</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td></tr><tr style="border-bottom:1px solid rgba(248,242,230,0.04);"><td style="padding:5px 6px;color:rgba(248,242,230,0.5);font-size:12px;font-style:italic;">Rooftop extra</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">+1 17h</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">17h Martes</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">+1 17h</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">+1 17h</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.08);color:rgba(248,242,230,0.7);font-size:12px;border-radius:3px;">+2 17h</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.08);color:rgba(248,242,230,0.7);font-size:12px;border-radius:3px;">+2 17h</td></tr><tr><td style="padding:5px 6px;color:rgba(248,242,230,0.5);font-size:12px;font-style:italic;">DJ</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;color:rgba(248,242,230,0.1);font-size:13px;">—</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.06);color:rgba(248,242,230,0.55);font-size:12px;border-radius:3px;">18–23</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.08);color:rgba(248,242,230,0.7);font-size:12px;border-radius:3px;">18–23</td><td style="text-align:center;padding:5px 3px;background:rgba(248,242,230,0.08);color:rgba(248,242,230,0.7);font-size:12px;border-radius:3px;">18–23</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:6px;font-family:'Inter',sans-serif;font-size:12px;">
+        <div style="display:flex;align-items:center;gap:4px;"><div style="width:8px;height:8px;background:rgba(201,169,110,0.12);border-radius:2px;"></div><span style="color:rgba(248,242,230,0.4);">Contrato</span></div>
+        <div style="display:flex;align-items:center;gap:4px;"><div style="width:8px;height:8px;background:rgba(248,242,230,0.06);border-radius:2px;"></div><span style="color:rgba(248,242,230,0.3);">Freelance</span></div>
+        <div style="flex:1;text-align:right;color:rgba(248,242,230,0.2);">8h + 1h pausa · 2 folgas consecutivas · Seg: rooftop fechado</div>
+      </div>
+    </div>
+    <div class="slide-n">09 / 14</div>
+  </div>
+
+
+  <!-- ══ 10/13 · MODELO FINANCEIRO ══ -->
+  <div class="slide bg-dark2" style="display:grid;grid-template-rows:auto auto 1fr auto;">
+    <div style="padding:28px 72px 12px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid rgba(248,242,230,0.06);position:relative;z-index:1;">
+      <div>
+        <div class="label" style="margin-bottom:6px;">Modelo financeiro · Abril–Dezembro 2026</div>
+        <h2 style="margin-bottom:0;font-size:clamp(20px,2.2vw,28px);">Três cenários.<br><em style="color:var(--gold);">Números reais.</em></h2>
+      </div>
+      <div style="display:flex;gap:20px;align-items:center;padding-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:rgba(201,169,110,0.4);"></div><span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(248,242,230,0.4);">A · 12h–00h</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:2px;background:#C9A96E;"></div><span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(248,242,230,0.7);">B · 16h–00h</span></div>
+      </div>
+    </div>
+    <div style="padding:6px 72px;display:flex;gap:28px;font-family:'Inter',sans-serif;font-size:12px;color:rgba(248,242,230,0.3);position:relative;z-index:1;">
+      <span>50 lugares</span><span>€16 ticket</span><span>28% COGS</span><span>Líq. IVA</span><span>+25% YoY main floor (turismo)</span>
+    </div>
+    <div style="padding:6px 72px 20px;display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:center;position:relative;z-index:1;">
+      <div style="position:relative;height:100%;max-height:220px;"><canvas id="rooftopChart"></canvas></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:rgba(92,184,92,0.08);border:1px solid rgba(92,184,92,0.2);border-radius:10px;padding:14px;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#5cb85c;margin-bottom:4px;">BASE · 28% food cost</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#5cb85c;line-height:1;">+€10.633</div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:3px;">Modelo conservador — já rentável</div>
+        </div>
+        <div style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.35);border-radius:10px;padding:14px;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">REALISTA · 25% food cost</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#5cb85c;line-height:1;">+€22.491</div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:3px;">Food cost 25%</div>
+        </div>
+        <div style="background:rgba(92,184,92,0.08);border:1px solid rgba(92,184,92,0.2);border-radius:10px;padding:14px;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#5cb85c;margin-bottom:4px;">OPTIMISTA · 25% + upside</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#4cdf4c;line-height:1;">+€36.561</div>
+          <div style="font-size:13px;color:rgba(92,184,92,0.5);margin-top:3px;">Food cost 25% + eventos + mundial + martes</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:0 72px 16px;position:relative;z-index:1;">
+      <div style="background:rgba(92,184,92,0.06);border:1px solid rgba(92,184,92,0.15);border-radius:10px;padding:14px 20px;">
+        <div style="font-size:14px;color:rgba(92,184,92,0.75);line-height:1.6;">Modelo conservador e rentável — renda loja €4.200 + rooftop 10% receita, IVA descontado, desperdício 4%, refeições staff incluídas. Rooftop fecha à segunda. Inverno com equipa reduzida. Upside de eventos privados, Mundial e Martes de Tapas não incluído no cenário base.</div>
+      </div>
+    </div>
+    <div class="slide-n">10 / 14</div>
+  </div>
+
+
+  <!-- ══ 11/14 · A vs B COMPARISON ══ -->
+  <div class="slide layout-split bg-cream">
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Cenário A vs B · Porquê 16h</div>
+      <h2>Abrir mais horas<br>não é abrir<br><em style="font-style:italic;color:var(--green);">melhor.</em></h2>
+      <div class="divider"></div>
+      <p>O Cenário A (12h–00h) parece gerar mais receita — mas o custo extra de staff consome a diferença. O retorno real é 6× inferior.</p>
+      <div style="display:flex;gap:16px;margin-top:28px;">
+        <div style="flex:1;background:rgba(30,61,43,0.1);border:1px solid rgba(30,61,43,0.25);border-radius:12px;padding:18px 22px;text-align:center;">
+          <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">CENÁRIO B</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,2.8vw,40px);color:var(--green);line-height:1;">+€10.633</div>
+          <div style="font-size:13px;color:var(--sage);margin-top:6px;">16h–00h · 9 meses</div>
+        </div>
+        <div style="flex:1;background:rgba(0,0,0,0.03);border:1px solid rgba(0,0,0,0.08);border-radius:12px;padding:18px 22px;text-align:center;opacity:0.6;">
+          <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(20,31,24,0.5);margin-bottom:8px;">CENÁRIO A</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,2.8vw,40px);color:var(--dark);line-height:1;">−€16.567</div>
+          <div style="font-size:13px;color:var(--sage);margin-top:6px;">12h–00h · 9 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;">
+      <div class="svc-list">
+        <div class="svc-row">
+          <div class="svc-num">01</div>
+          <div><div class="svc-name">€27.200 de diferença</div><div class="svc-desc">O mesmo investimento. 6× menos retorno no Cenário A. Cada euro de staff nas horas mortas rende €1.87 vs €9.35 no pico.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">02</div>
+          <div><div class="svc-name">Rooftop ao sol das 12h</div><div class="svc-desc">No verão, o terraço está a 40°C ao meio-dia. Custo de staff sem clientes. O mercado de Lisboa validou: nenhum rooftop bar opera antes das 16h.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">03</div>
+          <div><div class="svc-name">Canibalização</div><div class="svc-desc">Abrir rooftop às 12h compete com o brunch da loja mãe. Divide clientes em vez de criar novos.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">04</div>
+          <div><div class="svc-name">Staff esgotado</div><div class="svc-desc">Turnos de 12h+ significam rotatividade alta e custos de recrutamento constantes. Com horário focado, a equipa produz mais por hora.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">05</div>
+          <div><div class="svc-name">Benchmark Lisboa</div><div class="svc-desc">Time Out, Topo, Park Bar, SEEN — todos abrem ao final da tarde. O mercado já validou este modelo.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">11 / 14</div>
+  </div>
+
+
+  <!-- ══ 12/14 · TABELA DETALHE MÊS A MÊS ══ -->
+  <div class="slide bg-dark" style="display:grid;grid-template-rows:auto 1fr;">
+    <div style="padding:36px 72px 18px;border-bottom:1px solid rgba(248,242,230,0.06);position:relative;z-index:1;">
+      <div class="label" style="margin-bottom:6px;">Operação total · Cenário B · Abril–Dezembro</div>
+      <h2 style="font-size:clamp(28px,3vw,42px);margin-bottom:0;">Receita vs Custos Reais</h2>
+    </div>
+    <div style="padding:20px 72px 32px;overflow:auto;position:relative;z-index:1;">
+      <table style="width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:13px;">
+        <thead>
+          <tr style="border-bottom:2px solid rgba(248,242,230,0.1);">
+            <th style="text-align:left;padding:9px 10px;color:rgba(248,242,230,0.35);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;font-size:13px;">Mês</th>
+            <th style="text-align:right;padding:9px 10px;color:rgba(248,242,230,0.35);font-size:13px;font-weight:600;text-transform:uppercase;">Bruto</th>
+            <th style="text-align:right;padding:9px 10px;color:rgba(248,242,230,0.5);font-size:13px;font-weight:600;text-transform:uppercase;">Líq.(−IVA)</th>
+            <th style="text-align:right;padding:9px 10px;color:rgba(248,242,230,0.35);font-size:13px;font-weight:600;text-transform:uppercase;">COGS+Desp.</th>
+            <th style="text-align:right;padding:9px 10px;color:rgba(248,242,230,0.35);font-size:13px;font-weight:600;text-transform:uppercase;">Fixos</th>
+            <th style="text-align:right;padding:9px 10px;color:var(--gold);font-size:13px;font-weight:600;text-transform:uppercase;">Resultado</th>
+            <th style="text-align:right;padding:9px 10px;color:rgba(248,242,230,0.25);font-size:13px;font-weight:600;text-transform:uppercase;border-left:1px solid rgba(248,242,230,0.06);">Acum.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Abril -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.5);">Abril <span style="font-size:13px;color:rgba(248,242,230,0.2);">15d</span></td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.55);">€39.700</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.6);">€34.646</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€10.851</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€28.156</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.7);font-weight:600;">−€4.360</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.7);font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">−€4.360</td>
+          </tr>
+          <!-- Maio -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.5);">Maio</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.55);">€42.700</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.6);">€37.264</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€11.671</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€30.538</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.7);font-weight:600;">−€4.944</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.7);font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">−€9.304</td>
+          </tr>
+          <!-- Junho -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.5);">Junho</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.55);">€47.360</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.6);">€41.331</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€12.945</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€31.360</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.7);font-weight:600;">−€2.973</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.7);font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">−€12.277</td>
+          </tr>
+          <!-- Julho -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.5);">Julho</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.55);">€74.140</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.6);">€64.702</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€20.265</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€31.360</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;">+€11.867</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">−€410</td>
+          </tr>
+          <!-- Agosto -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.5);">Agosto</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.55);">€81.400</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.6);">€71.038</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€22.249</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€31.360</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;">+€15.786</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">+€15.376</td>
+          </tr>
+          <!-- Setembro -->
+          <tr style="border-bottom:1px solid rgba(201,169,110,0.2);">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.5);">Setembro</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.55);">€65.600</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.6);">€57.249</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€17.931</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.4);">€31.360</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;">+€7.782</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">+€23.158</td>
+          </tr>
+          <!-- Outubro (inverno separator) -->
+          <tr style="border-top:2px solid rgba(248,242,230,0.12);border-bottom:1px solid rgba(248,242,230,0.05);opacity:0.7;">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.4);">Outubro <span style="font-size:13px;color:rgba(248,242,230,0.2);">inverno</span></td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.45);">€40.000</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.5);">€34.908</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.35);">€10.933</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.35);">€23.963</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;">+€12</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">+€23.170</td>
+          </tr>
+          <!-- Novembro -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);opacity:0.7;">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.4);">Novembro</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.45);">€31.500</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.5);">€27.490</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.35);">€8.610</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.35);">€23.963</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.6);font-weight:600;">−€5.039</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">+€18.131</td>
+          </tr>
+          <!-- Dezembro -->
+          <tr style="border-bottom:1px solid rgba(248,242,230,0.05);opacity:0.7;">
+            <td style="padding:10px 10px;color:rgba(248,242,230,0.4);">Dezembro</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.45);">€30.500</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.5);">€26.617</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.35);">€8.337</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(248,242,230,0.35);">€23.963</td>
+            <td style="text-align:right;padding:10px 10px;color:rgba(220,53,69,0.6);font-weight:600;">−€5.726</td>
+            <td style="text-align:right;padding:10px 10px;color:#5cb85c;font-weight:600;border-left:1px solid rgba(248,242,230,0.06);">+€10.633</td>
+          </tr>
+          <!-- TOTAL -->
+          <tr style="border-top:2px solid rgba(201,169,110,0.3);">
+            <td style="padding:12px 10px;font-weight:700;color:var(--cream);font-size:14px;">TOTAL</td>
+            <td style="text-align:right;padding:12px 10px;color:var(--cream);font-weight:700;font-size:14px;">€452.900</td>
+            <td style="text-align:right;padding:12px 10px;color:rgba(248,242,230,0.6);font-weight:700;">~€395k</td>
+            <td style="text-align:right;padding:12px 10px;color:rgba(248,242,230,0.4);font-weight:700;">~€124k</td>
+            <td style="text-align:right;padding:12px 10px;color:rgba(248,242,230,0.4);font-weight:700;">~€240k</td>
+            <td style="text-align:right;padding:12px 10px;color:#5cb85c;font-weight:700;font-size:14px;">+€10.633</td>
+            <td style="text-align:right;padding:12px 10px;color:#5cb85c;font-weight:700;font-size:14px;border-left:1px solid rgba(248,242,230,0.06);">+€10.633</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;margin-top:12px;color:rgba(248,242,230,0.18);max-width:100%;">* Receita líquida de IVA (13%/23%). Renda loja €4.200/mês + rooftop 10% receita líquida. Main floor: cash 2025 ×1.25 YoY (turismo). Season Mai–Set: 10 contratos. Inverno Out–Dez: 7 contratos, rooftop Sex+Sáb+Dom. Segunda fechado. COGS 28% + desperdício 4%. Base: +€10.633. Realista (food cost 25%): +€22.491. Optimista: +€36.561. Cenário A: −€16.567.</p>
+    </div>
+    <div class="slide-n">12 / 14</div>
+  </div>
+
+
+  <!-- ══ 13/14 · INVESTIMENTO + DECISÕES ══ -->
+  <div class="slide layout-split bg-green">
+    <div class="deco" style="width:400px;height:400px;left:-80px;bottom:-80px;"></div>
+    <div class="panel" style="position:relative;z-index:1;">
+      <div class="label">Investimento + Decisões</div>
+      <h2>Quanto custa —<br>o que precisamos<br><em style="color:var(--gold);">de si.</em></h2>
+      <div class="divider"></div>
+      <!-- ESSENCIAL box -->
+      <div style="background:rgba(0,0,0,0.2);border-radius:12px;padding:18px 22px;margin-top:8px;">
+        <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(248,242,230,0.5);margin-bottom:8px;">ESSENCIAL</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,2.8vw,40px);color:var(--cream);line-height:1;">€7.600 – €10.100</div>
+        <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:8px;line-height:1.7;">Equip. rooftop €2.1–4.3k · TV €0.6–1.2k · HACCP €0.2–0.4k · Cacifos €0.3–0.5k · POS €200/ano</div>
+      </div>
+      <!-- COMPLETO box -->
+      <div style="background:rgba(0,0,0,0.15);border:1px solid rgba(201,169,110,0.3);border-radius:12px;padding:18px 22px;margin-top:12px;">
+        <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">COMPLETO</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,2.8vw,40px);color:var(--cream);line-height:1;">€11.100 – €16.200</div>
+        <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:8px;line-height:1.7;">Essencial + AC sala principal €4–5k · Som + Pioneer €3.5–4.4k</div>
+      </div>
+      <div style="font-size:14px;color:rgba(248,242,230,0.3);margin-top:14px;line-height:1.6;">Retorno no 1º ano. Base: +€10.633. Com food cost 25%: +€22.491</div>
+    </div>
+    <div class="panel panel-right" style="position:relative;z-index:1;">
+      <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">Decisões pendentes</div>
+      <div class="svc-list">
+        <div class="svc-row">
+          <div class="svc-num">01</div>
+          <div><div class="svc-name">Investimento rooftop</div><div class="svc-desc">€2.100–€4.300 equipamento. POS confirmado (€200/ano).</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">02</div>
+          <div><div class="svc-name">Compra de loiça</div><div class="svc-desc">Volume insuficiente — San Ginés + rooftop.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">03</div>
+          <div><div class="svc-name">AC sala principal</div><div class="svc-desc">€4–5k. Sem AC, estimamos -15% vendas diurnas Jun–Set.</div></div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-num">04</div>
+          <div><div class="svc-name">Validação final do menu</div><div class="svc-desc">Após feedback do chef — o que fica, o que sai.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-n">13 / 14</div>
+  </div>
+
+
+  <!-- ══ 14/14 · PRÓXIMOS PASSOS + EXECUÇÃO ══ -->
+  <div class="slide layout-full bg-dark">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;z-index:0;">
+      <div style="font-family:'DM Serif Display',serif;font-size:clamp(80px,12vw,160px);font-weight:400;letter-spacing:-0.02em;color:rgba(201,169,110,0.04);white-space:nowrap;transform:rotate(-3deg);user-select:none;line-height:1;">SAN GINÉS</div>
+    </div>
+    <div class="deco" style="width:600px;height:600px;right:-150px;bottom:-150px;"></div>
+    <div class="panel" style="align-items:center;text-align:center;max-width:680px;margin:0 auto;position:relative;z-index:1;">
+      <div class="logo" style="margin-bottom:40px;font-size:20px;">wide<b>clerk</b></div>
+      <div class="label" style="justify-content:center;">Próximo passo</div>
+      <h2>Consolidar.<br>Rentabilizar.<br><em style="color:var(--gold);">Crescer.</em></h2>
+      <div class="divider" style="margin:20px auto 28px;"></div>
+      <p style="text-align:center;max-width:480px;">Reunião quinzenal a 10 de Abril — ponto de situação, decisões pendentes, alinhamento do plano.</p>
+      <!-- Milestone boxes -->
+      <div style="display:flex;gap:16px;margin-top:40px;justify-content:center;flex-wrap:wrap;">
+        <div style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.2);border-radius:10px;padding:16px 24px;text-align:center;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Abril</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--cream);">Organizar</div>
+        </div>
+        <div style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.2);border-radius:10px;padding:16px 24px;text-align:center;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Maio</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--cream);">Rooftop abre</div>
+          <div style="font-size:13px;color:rgba(248,242,230,0.35);margin-top:2px;">Qua–Dom</div>
+        </div>
+        <div style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.2);border-radius:10px;padding:16px 24px;text-align:center;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Jun–Set</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--cream);">Season completa</div>
+        </div>
+        <div style="background:rgba(248,242,230,0.04);border:1px solid rgba(248,242,230,0.08);border-radius:10px;padding:16px 24px;text-align:center;opacity:0.55;">
+          <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(248,242,230,0.4);margin-bottom:6px;">Out–Dez</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:rgba(248,242,230,0.5);">Modo inverno</div>
+        </div>
+      </div>
+      <!-- Execution callout -->
+      <div style="margin-top:36px;background:rgba(220,53,69,0.06);border:1px solid rgba(220,53,69,0.15);border-radius:12px;padding:20px 28px;max-width:520px;text-align:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(220,53,69,0.7);margin-bottom:8px;">A execução é tudo</div>
+        <p style="font-size:17px;color:rgba(248,242,230,0.65);text-align:center;max-width:480px;line-height:1.6;">Estes números assumem que a equipa executa sem interrupção. Todas as ideias são bem-vindas — primeiro através do Miguel ou do Vítor. A diferença entre lucro e prejuízo é o foco.</p>
+      </div>
+    </div>
+    <div class="slide-n">14 / 14</div>
+  </div>
+
+</div>
+
+<!-- ── NAV ── -->
+<div id="nav"></div>
+<div class="arrow" id="arr-left">←</div>
+<div class="arrow" id="arr-right">→</div>
+
+<script>
+  const ctx = document.getElementById('rooftopChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+        datasets: [
+          {
+            label: 'Cen. A · 12h–00h',
+            data: [-7984, -8568, -6597, 8243, 12162, 4158, -1988, -7039, -7726],
+            backgroundColor: 'rgba(201,169,110,0.22)',
+            borderColor: 'rgba(201,169,110,0.45)',
+            borderWidth: 1.5,
+            borderRadius: 4,
+          },
+          {
+            label: 'Cen. B · 16h–00h',
+            data: [-4360, -4944, -2973, 11867, 15786, 7782, 12, -5039, -5726],
+            backgroundColor: 'rgba(201,169,110,0.85)',
+            borderColor: '#C9A96E',
+            borderWidth: 1.5,
+            borderRadius: 4,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(20,35,25,0.95)',
+            padding: 10,
+            callbacks: {
+              label: c => ' €' + c.raw.toLocaleString('pt-PT') + ' lucro'
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(248,242,230,0.05)' },
+            ticks: { color: 'rgba(248,242,230,0.55)', font: { family: 'Inter', size: 13 } }
+          },
+          y: {
+            grid: { color: 'rgba(248,242,230,0.07)' },
+            border: { dash: [4,4] },
+            ticks: {
+              color: 'rgba(248,242,230,0.4)',
+              font: { family: 'Inter', size: 12 },
+              callback: v => '€' + (v/1000).toFixed(0) + 'k'
+            }
+          }
+        }
+      }
+    });
+  }
+
+  const deck   = document.getElementById('deck');
+  const nav    = document.getElementById('nav');
+  const slides = document.querySelectorAll('.slide');
+  const total  = slides.length;
+  let current  = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    nav.appendChild(d);
+  });
+
+  function goTo(n) {
+    current = Math.max(0, Math.min(n, total - 1));
+    deck.scrollTo({ left: current * window.innerWidth, behavior: 'smooth' });
+    document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === current));
+    slides.forEach((s) => s.classList.remove('in-view'));
+    setTimeout(() => slides[current].classList.add('in-view'), 20);
+  }
+
+  document.getElementById('arr-left').addEventListener('click',  () => goTo(current - 1));
+  document.getElementById('arr-right').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+  });
+
+  deck.addEventListener('scroll', () => {
+    const n = Math.round(deck.scrollLeft / window.innerWidth);
+    if (n !== current) {
+      current = n;
+      document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === current));
+      slides.forEach((s) => s.classList.remove('in-view'));
+      setTimeout(() => slides[current].classList.add('in-view'), 20);
+    }
+  });
+
+  slides[0].classList.add('in-view');
+</script>
+</body>
+</html>

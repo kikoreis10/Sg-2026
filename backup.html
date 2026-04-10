@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>San Ginés Lisboa · Backup Financeiro · Hilário</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F2EA;
+    color: #1a1a1a;
+    padding: 40px 20px;
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    padding: 48px 56px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    border-radius: 12px;
+  }
+  .header {
+    border-bottom: 2px solid #1E3D2B;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: #1E3D2B;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .header .sub {
+    font-size: 13px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 24px 0 40px;
+    padding: 16px 20px;
+    background: #FBF8F0;
+    border-radius: 8px;
+  }
+  .nav a {
+    color: #1E3D2B;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid #C9A96E;
+    background: white;
+    transition: all 0.2s;
+  }
+  .nav a:hover { background: #C9A96E; color: white; }
+
+  .sheet {
+    margin-bottom: 56px;
+    scroll-margin-top: 20px;
+  }
+  .sheet h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: #1E3D2B;
+    font-weight: 400;
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E0D8C0;
+  }
+  .sheet .label {
+    font-size: 11px;
+    color: #C9A96E;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  th {
+    background: #1E3D2B;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #EDE7D8;
+  }
+  tr:nth-child(even) td { background: #FBF8F0; }
+  tr.total td {
+    background: #FFF8E7 !important;
+    font-weight: 700;
+    color: #1E3D2B;
+    border-top: 2px solid #C9A96E;
+    border-bottom: 2px solid #C9A96E;
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+  td.green { color: #2E7D32; font-weight: 700; }
+  td.red { color: #C62828; font-weight: 700; }
+  td.label { font-weight: 600; }
+  td.note { color: #888; font-size: 12px; font-style: italic; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .summary-card {
+    padding: 16px 20px;
+    border-radius: 8px;
+    background: #FBF8F0;
+    border-left: 3px solid #C9A96E;
+  }
+  .summary-card .key { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.08em; }
+  .summary-card .val { font-family: 'DM Serif Display', serif; font-size: 22px; color: #1E3D2B; margin-top: 4px; }
+  .summary-card .note { font-size: 12px; color: #666; margin-top: 4px; }
+  .summary-card.green { border-left-color: #2E7D32; }
+  .summary-card.green .val { color: #2E7D32; }
+  .summary-card.red { border-left-color: #C62828; }
+  .summary-card.red .val { color: #C62828; }
+
+  @media print { body { background: white; padding: 0; } .page { box-shadow: none; } .nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="sub">Wideclerk · Backup Financeiro</div>
+  <h1>San Ginés Lisboa · Plano Financeiro 2026</h1>
+  <div class="sub" style="margin-top:8px;color:#666;">Auditoria completa para Hilário · Cada número justificado</div>
+</div>
+
+<div class="nav">
+  <a href="#pressupostos">1. Pressupostos</a>
+  <a href="#receita">2. Receita</a>
+  <a href="#fixos">3. Custos Fixos</a>
+  <a href="#staff">4. Staff</a>
+  <a href="#pl">5. P&amp;L Mês a Mês</a>
+  <a href="#cenarios">6. Cenários</a>
+</div>
+
+<div class="sheet" id="pressupostos">
+  <div class="label">Base do modelo</div>
+  <h2>1. Pressupostos do Modelo</h2>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Mix de Receita</h3>
+<table><tbody>
+<tr><td class="label">Comida (taxa IVA 13%)</td><td class="note">83%</td><td></td></tr>
+<tr><td class="label">Bebidas (taxa IVA 23%)</td><td class="note">17%</td><td></td></tr>
+<tr><td class="label">IVA medio descontado</td><td class="note">12.7%</td><td class="note">Factor liquido = 0.8727</td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Custos Variaveis</h3>
+<table><tbody>
+<tr><td class="label">COGS</td><td class="note">28%</td><td class="note">Sobre receita liquida</td></tr>
+<tr><td class="label">Desperdicio</td><td class="note">4%</td><td class="note">Sobre receita liquida de comida</td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Renda</h3>
+<table><tbody>
+<tr><td class="label">Loja mae</td><td class="note">EUR 4.200</td><td class="note">Fixo mensal</td></tr>
+<tr><td class="label">Rooftop</td><td class="note">10%</td><td class="note">Sobre receita liquida do rooftop (variavel)</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><td class="label">Bonus Gerente</td><td class="note">5%</td><td class="note">Sobre lucro liquido (apenas meses positivos)</td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Cenarios</h3>
+<table><tbody>
+<tr><td class="label">Cenario A</td><td class="note">12h-00h</td><td class="note">Abertura prolongada com staff extra</td></tr>
+<tr><td class="label">Cenario B</td><td class="note">16h-00h</td><td class="note">Foco em horas de pico</td></tr>
+</tbody></table>
+</div>
+
+<div class="sheet" id="receita">
+  <div class="label">Dados POS + Projeção</div>
+  <h2>2. Receita Mês a Mês</h2>
+<table><thead><tr><th>Mes</th><th>Loja Mae (bruto)</th><th>Rooftop (bruto)</th><th>Total Bruto</th><th>Total Liquido (s/ IVA)</th></tr></thead><tbody>
+<tr><td class="label">Abril</td><td class="num">36.100 €</td><td class="num">3.600 €</td><td class="num">39.700 €</td><td class="num">34.647 €</td></tr>
+<tr><td class="label">Maio</td><td class="num">31.900 €</td><td class="num">10.800 €</td><td class="num">42.700 €</td><td class="num">37.265 €</td></tr>
+<tr><td class="label">Junho</td><td class="num">29.000 €</td><td class="num">18.360 €</td><td class="num">47.360 €</td><td class="num">41.332 €</td></tr>
+<tr><td class="label">Julho</td><td class="num">41.900 €</td><td class="num">32.240 €</td><td class="num">74.140 €</td><td class="num">64.704 €</td></tr>
+<tr><td class="label">Agosto</td><td class="num">44.200 €</td><td class="num">37.200 €</td><td class="num">81.400 €</td><td class="num">71.040 €</td></tr>
+<tr><td class="label">Setembro</td><td class="num">45.200 €</td><td class="num">20.400 €</td><td class="num">65.600 €</td><td class="num">57.251 €</td></tr>
+<tr><td class="label">Outubro</td><td class="num">38.000 €</td><td class="num">2.000 €</td><td class="num">40.000 €</td><td class="num">34.909 €</td></tr>
+<tr><td class="label">Novembro</td><td class="num">30.000 €</td><td class="num">1.500 €</td><td class="num">31.500 €</td><td class="num">27.491 €</td></tr>
+<tr><td class="label">Dezembro</td><td class="num">28.000 €</td><td class="num">2.500 €</td><td class="num">30.500 €</td><td class="num">26.618 €</td></tr>
+<tr class="total"><td class="label">TOTAL</td><td class="num">324.300 €</td><td class="num">128.600 €</td><td class="num">452.900 €</td><td class="num">395.257 €</td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Notas:</h3>
+</div>
+
+<div class="sheet" id="fixos">
+  <div class="label">Benchmarks F&B Lisboa</div>
+  <h2>3. Custos Fixos Detalhados</h2>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">OUTROS CUSTOS FIXOS - SUMMER (mensal)</h3>
+<table><thead><tr><th>Item</th><th>Valor mensal</th><th>Fonte/Notas</th></tr></thead><tbody>
+<tr><td class="label">Renda loja mae</td><td class="num">4.200 €</td><td class="note">Fixo - confirmado</td></tr>
+<tr><td class="label">Electricidade</td><td class="num">1.800 €</td><td class="note">Benchmark F&B Lisboa ~100m2 com frio+AC</td></tr>
+<tr><td class="label">Gas</td><td class="num">400 €</td><td class="note">Fogao + forno + agua quente</td></tr>
+<tr><td class="label">Agua + saneamento</td><td class="num">250 €</td><td class="note">Cozinha + copa + WC</td></tr>
+<tr><td class="label">Internet/comunicacoes</td><td class="num">60 €</td><td class="note">Fibra empresarial</td></tr>
+<tr><td class="label">Seguro multirriscos</td><td class="num">150 €</td><td class="note">Benchmark ~1800/ano</td></tr>
+<tr><td class="label">Seguro acidentes trabalho</td><td class="num">200 €</td><td class="note">Benchmark 10 funcionarios</td></tr>
+<tr><td class="label">HACCP empresa externa</td><td class="num">120 €</td><td class="note">Benchmark ~1440/ano</td></tr>
+<tr><td class="label">Pest control</td><td class="num">50 €</td><td class="note">Trimestral benchmark</td></tr>
+<tr><td class="label">Recolha oleos alimentares</td><td class="num">25 €</td><td class="note">Obrigatorio</td></tr>
+<tr><td class="label">SPA / Passaporte Musica</td><td class="num">45 €</td><td class="note">~540/ano</td></tr>
+<tr><td class="label">Licencas municipais</td><td class="num">30 €</td><td class="note">Estimado</td></tr>
+<tr><td class="label">Produtos de limpeza</td><td class="num">200 €</td><td class="note">Benchmark F&B com copa activa</td></tr>
+<tr><td class="label">Consumiveis (papel, sacos)</td><td class="num">150 €</td><td class="note">Benchmark</td></tr>
+<tr><td class="label">Manutencao equipamento</td><td class="num">200 €</td><td class="note">Preventivo</td></tr>
+<tr><td class="label">Contabilidade</td><td class="num">922 €</td><td class="note">Confirmado</td></tr>
+<tr><td class="label">POS (loja+rooftop)</td><td class="num">77 €</td><td class="note">EUR 60/mes loja + EUR 17/mes rooftop</td></tr>
+<tr><td class="label">Refeicoes staff</td><td class="num">936 €</td><td class="note">12 pax x EUR 3 x 26 dias</td></tr>
+<tr><td class="label">Contingencia</td><td class="num">1.500 €</td><td class="note">~5% buffer</td></tr>
+<tr class="total"><td class="label">TOTAL OUTROS FIXOS</td><td class="num">11.315 €</td><td></td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">OUTROS FIXOS - WINTER (Out-Dez)</h3>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">TOTAL WINTER: EUR 9.753</h3>
+</div>
+
+<div class="sheet" id="staff">
+  <div class="label">10 contratos + freelance</div>
+  <h2>4. Estrutura de Staff</h2>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">CONTRATOS - SUMMER (10 pessoas)</h3>
+<table><thead><tr><th>Funcao</th><th>Salario</th><th>Horario/Folgas</th></tr></thead><tbody>
+<tr><td class="label">Manager (hibrido)</td><td class="num">2.500 €</td><td class="note">Folga Seg+Ter</td><td></td></tr>
+<tr><td class="label">Chef (gestao hibrida)</td><td class="num">2.500 €</td><td class="note">Folga Qua+Qui</td><td></td></tr>
+<tr><td class="label">Cozinheiro AM</td><td class="num">1.100 €</td><td class="note">07:30-16:30, folga Seg+Ter</td><td></td></tr>
+<tr><td class="label">Cozinheiro PM</td><td class="num">1.100 €</td><td class="note">14:30-23:30, folga Dom+Seg</td><td></td></tr>
+<tr><td class="label">Kitchen Support</td><td class="num">1.100 €</td><td class="note">07:30-16:30, folga Qua+Qui</td><td></td></tr>
+<tr><td class="label">Sala A</td><td class="num">1.100 €</td><td class="note">08:30-17:30, folga Seg+Ter</td><td></td></tr>
+<tr><td class="label">Sala B</td><td class="num">1.100 €</td><td class="note">14:30-23:30/00:30, folga Qua+Qui</td><td></td></tr>
+<tr><td class="label">Sala C</td><td class="num">1.100 €</td><td class="note">14:30-23:30/00:30, folga Dom+Seg</td><td></td></tr>
+<tr><td class="label">Rooftop Lead</td><td class="num">1.100 €</td><td class="note">15:00-00:00, folga Seg+Ter</td><td></td></tr>
+<tr><td class="label">Copa</td><td class="num">1.000 €</td><td class="note">10:30-19:30, folga Qua+Qui</td><td></td></tr>
+<tr class="total"><td class="label">TOTAL CONTRATOS SUMMER</td><td class="num">13.700 €</td><td></td><td></td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">FREELANCE - SUMMER (cobertura de gaps)</h3>
+<table><tbody>
+<tr><td class="label">Sala extra Seg (1×9h)</td><td class="num">292 €</td><td class="note">Cobre gap de Sala B+C</td><td></td></tr>
+<tr><td class="label">Sala extra Sex+Sab (2×5h ×2)</td><td class="num">650 €</td><td class="note">Reforço noite peak</td><td></td></tr>
+<tr><td class="label">Copa extra Qua+Qui (2×9h)</td><td class="num">585 €</td><td class="note">Cobre folgas Copa</td><td></td></tr>
+<tr><td class="label">Rooftop support diario (6×8h)</td><td class="num">1.559 €</td><td class="note">Apoio ao Rooftop Lead</td><td></td></tr>
+<tr><td class="label">Rooftop extra Sex+Sab (2×8h)</td><td class="num">520 €</td><td class="note">Reforço weekend</td><td></td></tr>
+<tr><td class="label">Rooftop lead Ter (Martes 5h)</td><td class="num">162 €</td><td class="note">Cobre Rooftop Lead off + Martes de Tapas</td><td></td></tr>
+<tr><td class="label">DJ residente (3 noites/sem)</td><td class="num">975 €</td><td class="note">Qui+Sex+Sab 18-23, opcional</td><td></td></tr>
+<tr class="total"><td class="label">TOTAL FREELANCE+DJ SUMMER</td><td class="num">4.743 €</td><td></td><td></td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">TOTAL STAFF SUMMER</h3>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">STAFF WINTER (Out-Dez)</h3>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Contratos winter: 8 pessoas = EUR 11.600</h3>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">TOTAL STAFF WINTER: EUR 14.036</h3>
+</div>
+
+<div class="sheet" id="pl">
+  <div class="label">Mês a mês auditado</div>
+  <h2>5. P&L Cenário B (16h–00h)</h2>
+<table><thead><tr><th>Mes</th><th>Bruto</th><th>Liq (s/ IVA)</th><th>COGS+Waste</th><th>Renda Roof</th><th>Outros Fixos</th><th>Resultado</th><th>Cumulativo</th></tr></thead><tbody>
+<tr><td class="label">Abril</td><td class="num">39.700 €</td><td class="num">34.647 €</td><td class="num">10.851 €</td><td class="num">314 €</td><td class="num">27.842 €</td><td class="num red">−4.360 €</td><td class="num red">−4.360 €</td></tr>
+<tr><td class="label">Maio</td><td class="num">42.700 €</td><td class="num">37.265 €</td><td class="num">11.671 €</td><td class="num">942 €</td><td class="num">29.596 €</td><td class="num red">−4.944 €</td><td class="num red">−9.304 €</td></tr>
+<tr><td class="label">Junho</td><td class="num">47.360 €</td><td class="num">41.332 €</td><td class="num">12.945 €</td><td class="num">1.602 €</td><td class="num">29.758 €</td><td class="num red">−2.973 €</td><td class="num red">−12.277 €</td></tr>
+<tr><td class="label">Julho</td><td class="num">74.140 €</td><td class="num">64.704 €</td><td class="num">20.265 €</td><td class="num">2.814 €</td><td class="num">29.758 €</td><td class="num green">+11.867 €</td><td class="num red">−410 €</td></tr>
+<tr><td class="label">Agosto</td><td class="num">81.400 €</td><td class="num">71.040 €</td><td class="num">22.250 €</td><td class="num">3.246 €</td><td class="num">29.758 €</td><td class="num green">+15.786 €</td><td class="num green">+15.376 €</td></tr>
+<tr><td class="label">Setembro</td><td class="num">65.600 €</td><td class="num">57.251 €</td><td class="num">17.931 €</td><td class="num">1.780 €</td><td class="num">29.758 €</td><td class="num green">+7.782 €</td><td class="num green">+23.158 €</td></tr>
+<tr><td class="label">Outubro</td><td class="num">40.000 €</td><td class="num">34.909 €</td><td class="num">10.934 €</td><td class="num">174 €</td><td class="num">23.789 €</td><td class="num green">+12 €</td><td class="num green">+23.170 €</td></tr>
+<tr><td class="label">Novembro</td><td class="num">31.500 €</td><td class="num">27.491 €</td><td class="num">8.610 €</td><td class="num">131 €</td><td class="num">23.789 €</td><td class="num red">−5.039 €</td><td class="num green">+18.131 €</td></tr>
+<tr><td class="label">Dezembro</td><td class="num">30.500 €</td><td class="num">26.618 €</td><td class="num">8.337 €</td><td class="num">218 €</td><td class="num">23.789 €</td><td class="num red">−5.726 €</td><td class="num green">+12.405 €</td></tr>
+<tr class="total"><td class="label">TOTAL</td><td class="num">452.900 €</td><td class="num">395.257 €</td><td class="num">123.794 €</td><td class="num">11.221 €</td><td></td><td class="num">+12.405 €</td><td></td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">Total antes bonus:</h3>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">CENARIO B FINAL:</h3>
+</div>
+
+<div class="sheet" id="cenarios">
+  <div class="label">3 cenários B + Cenário A</div>
+  <h2>6. Cenários Financeiros</h2>
+<table><tbody>
+<tr><td class="label">Base (28% food cost)</td><td class="num green">+10.633 €</td><td class="note">Modelo conservador, todos os custos confirmados</td></tr>
+<tr><td class="label">+ Food cost 28% -> 25%</td><td class="num green">+11.858 €</td><td class="note">Chef livre a controlar food cost</td></tr>
+<tr class="total"><td class="label">REALISTA</td><td class="num green">+22.491 €</td><td class="note">Cenario mais provavel</td></tr>
+<tr><td class="label">+ Eventos privados (Out-Dez)</td><td class="num green">+4.800 €</td><td class="note">2/mes x EUR 800 x 3 meses</td></tr>
+<tr><td class="label">+ Martes de Tapas</td><td class="num green">+6.270 €</td><td class="note">15 pax x EUR 19 x 22 semanas</td></tr>
+<tr><td class="label">+ Mundial 2026</td><td class="num green">+3.000 €</td><td class="note">Estimativa Jun-Jul</td></tr>
+<tr class="total"><td class="label">OPTIMISTA</td><td class="num green">+36.561 €</td><td class="note">Com todo o upside</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><td class="label">CENARIO A (12h-00h)</td><td class="num red">−16.567 €</td><td class="note">Perde dinheiro - staff extra para horas mortas</td></tr>
+</tbody></table>
+<h3 style="font-family:Inter,sans-serif;font-size:14px;color:#1E3D2B;text-transform:uppercase;letter-spacing:0.08em;margin:24px 0 8px;font-weight:700;">VANTAGEM B sobre A</h3>
+<table><tbody>
+<tr><td class="label">Working capital pico</td><td class="num red">−12.277 €</td><td class="note">Valor maximo negativo cumulativo (Junho)</td></tr>
+</tbody></table>
+</div>
+
+<div style="margin-top:48px;padding-top:24px;border-top:1px solid #E0D8C0;text-align:center;font-size:12px;color:#888;">
+  San Ginés Lisboa · Plano 2026 · Wideclerk · Auditoria financeira completa
+</div>
+
+</div>
+</body>
+</html>
